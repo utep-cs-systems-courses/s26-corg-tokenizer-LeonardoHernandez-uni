@@ -8,7 +8,7 @@
    ('\t' or ' ').  
    Zero terminators are not printable (therefore false) */
 int space_char(char c) {
-  if (c == ' ' && c == '\t') {
+  if (c == ' ' || c == '\t') {
     return 1;
   }
   return 0;
@@ -48,12 +48,13 @@ char *token_terminator(char *token) {
 /* Counts the number of tokens in the string argument. */
 int count_tokens(char *str) {
   int count = 0;
-  ptr = token_start(*str);
+  char *ptr = token_start(*str);
 
-  while (str != 0) {
+  while (ptr != 0) {
     count++;
     ptr = token_start(token_terminator(ptr));
   }
+  return count;
 }
 
 /* Returns a fresly allocated new zero-terminated string 
@@ -81,13 +82,40 @@ char *copy_str(char *inStr, short len) {
 char **tokenize(char *str) {
   int count = count_tokens(str);
   char **tokens = malloc(sizeof(char*) * (count + 1));
-  
-  
+
+  char *ptr = token_start(str);
+  int i = 0;
+
+  while (ptr != 0) {
+    char *end = token_terminator(ptr);
+    int len = end - ptr;
+
+    tokens[i] = copy_str(ptr, len);
+
+    i++;
+    ptr = token_start(end);
+  }
+
+  tokens[i] = 0;  // NULL terminate the array
+  return tokens;
+}
 
 /* Prints all tokens. */
-void print_tokens(char **tokens);
+void free_tokens(char **tokens) {
+  int i = 0;
+  while (tokens[i] != 0) {
+    free(tokens[i]);
+    i++;
+  }
+  free(tokens);
+}
 
-/* Frees all tokens and the vector containing themx. */
-void free_tokens(char **tokens);
+void print_tokens(char **tokens) {
+  int i = 0;
+  while (tokens[i] != 0) {
+    printf("%s\n", tokens[i]);
+    i++;
+  }
+}
 
 #endif

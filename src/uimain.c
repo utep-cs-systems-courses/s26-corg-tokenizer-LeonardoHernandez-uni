@@ -1,12 +1,13 @@
-#include<stdio.h>
-#include<string.h>
+#include <stdio.h>
+#include <string.h>
+#include <tokenizer.h>
 
 int main ()
   
 {
   /* Prints [Tokenizer] and  a version number for the personal interest of
      figuring out versioning systems. */
-  puts("[Tokenizer Vers. 0.1.0]"); 
+  puts("[Tokenizer Vers. 0.2.0]"); 
   while (1) {
     fputs("> ", stdout);
     fflush(stdout);
@@ -20,8 +21,14 @@ int main ()
       fputs("Exiting [Tokenizer]...", stdout);
       goto done;
     }
+    
+    print_tokens(tokenize(*imp));
+    free-tokens(*imp);
+      
     printf("%s \n", imp);
+    
   }
+  
  done:
   return 0;
 }
