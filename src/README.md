@@ -1,12 +1,5 @@
 Project 1: Tokenizer
 ====================
-# Instructions:
-
-You should document your tokenizer in this file.
-
-This file is written in the refreshingly simple `markdown` text
-formatting language.
-
-To learn about text formatting using markdown, we encourage you to examine 
- - [../README.md](../README.md)
- - the online [Markdown Guide](https://www.markdownguide.org/).
+# Part A: Building a Simple UI
+To start, I was asked to build a simple UI with a character letting the user
+know that the program was listening for commands. To this, I implemented `uimain.c`, a C file that uses an infinite loop to scan stdin for strings. As of this writing, all it does is echo what the user enters into the terminal and listens for "quitpls" and "exitpls" strings to terminate the program with a message.

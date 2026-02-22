@@ -16,7 +16,7 @@ int main ()
     imp[strcspn(imp, "\n")] = 0; // Removes the newline from the end of inputs
 
     // Program Terminating Block
-    if (strcmp(imp, "quitpls") == 0) {
+    if ((strcmp(imp, "quitpls") == 0) || (strcmp(imp, "exitpls") == 0)) {
       fputs("Exiting [Tokenizer]...", stdout);
       goto done;
     }
